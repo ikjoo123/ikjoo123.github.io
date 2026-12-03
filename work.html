@@ -3081,15 +3081,16 @@ document.getElementById("noteImageInput").addEventListener("change", async funct
 
   for (const file of files) {
     if (!file.type.startsWith("image/")) continue;
-    if (file.size > 15 * 1024 * 1024) {
-      alert(file.name + "은 15MB를 초과해 첨부하지 않았습니다.");
-      continue;
+    let confirmedLarge = false;
+    if (file.size >= 100 * 1024 * 1024) {
+      confirmedLarge = confirm(file.name + "\\n\\n100MB 이상 이미지입니다. 업로드할까요?");
+      if (!confirmedLarge) continue;
     }
     const form = new FormData();
     form.append("file", file);
     form.append("folder", "__note-images__");
     form.append("relativePath", file.name);
-    form.append("confirmedLarge", "false");
+    form.append("confirmedLarge", confirmedLarge ? "true" : "false");
     try {
       const response = await apiFetch("/api/upload", { method: "POST", body: form });
       const data = await response.json();
