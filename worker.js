@@ -7,7 +7,6 @@ const corsHeaders = {
 };
 
 const MAX_STORAGE = 9 * 1024 * 1024 * 1024;
-const LARGE_FILE_SIZE = 100 * 1024 * 1024;
 const NOTES_PREFIX = "__notes__/";
 const EVENTS_PREFIX = "__calendar__/";
 const DREAMS_PREFIX = "__dreams__/";
@@ -938,25 +937,10 @@ if (dutySectionMatch && request.method === "PUT") {
           .slice(0, -1)
           .join("/");
 
-        const confirmedLarge =
-          formData.get(
-            "confirmedLarge"
-          ) === "true";
-
         if (!(file instanceof File)) {
           return errorResponse(
             "파일이 없습니다.",
             400
-          );
-        }
-
-        if (
-          file.size >= LARGE_FILE_SIZE &&
-          !confirmedLarge
-        ) {
-          return errorResponse(
-            "100MB 이상 파일은 업로드 확인이 필요합니다.",
-            413
           );
         }
 
