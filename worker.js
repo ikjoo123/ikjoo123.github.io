@@ -456,10 +456,11 @@ export default {
       }
       async function getCombinedDuty(month) {
         const sectionNames = ["nurses","assistants","doctors","pa","emt"];
-        const [legacy, updatedAt, sectionObjects] = await Promise.all([
+        const [legacy, updatedAt, sectionObjects, legacyObject] = await Promise.all([
           readLegacyDuty(month),
           readDutyUpdatedAt(month),
-          Promise.all(sectionNames.map(sectionName => env.FILES.get("duty-sections/" + month + "/" + sectionName + ".json")))
+          Promise.all(sectionNames.map(sectionName => env.FILES.get("duty-sections/" + month + "/" + sectionName + ".json"))),
+          env.FILES.head("duty/" + month + ".json")
         ]);
         const sectionValues = await Promise.all(sectionObjects.map(async object => {
           if (!object) return null;
@@ -470,6 +471,12 @@ export default {
           if (!updatedAt[sectionName] && sectionObjects[i]?.uploaded) {
             updatedAt[sectionName] = sectionObjects[i].uploaded.toISOString();
           }
+        }
+        // Older monthly duty files store doctors in one combined object rather than
+        // a separate doctors section. Use that object's actual R2 upload time.
+        if (!updatedAt.doctors && legacyObject?.uploaded &&
+            legacy.doctorData && Object.keys(legacy.doctorData).length) {
+          updatedAt.doctors = legacyObject.uploaded.toISOString();
         }
         const data = {staff:Array.isArray(legacy.staff)?legacy.staff:[], doctorData:legacy.doctorData&&typeof legacy.doctorData==="object"?legacy.doctorData:{}, updatedAt};
         const [nurses, assistants, doctors, pa, emt] = sectionValues;
