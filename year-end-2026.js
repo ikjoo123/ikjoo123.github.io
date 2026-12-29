@@ -3,6 +3,7 @@
  * - 상단 배너(닫기 가능) + body.yearend-theme 클래스 + 은은한 눈송이·금빛 반짝이.
  * - index.html / duty.html 의 "연말·새해 테마" 주석 블록에서만 불러옵니다.
  * - 새해가 지나면 각 HTML의 주석 블록(두 줄)만 지우면 원래 디자인 그대로 돌아갑니다.
+ * - 배너의 ×를 눌러 닫은 뒤 다시 보고 싶으면 주소 뒤에 ?yearend=show 를 붙여 여세요.
  * - 근무표 데이터·로직(isDec2026 등)은 전혀 건드리지 않습니다.
  */
 (function () {
@@ -14,9 +15,15 @@
   /* ---------- 1. 상단 배너 ---------- */
   function addBanner() {
     if (!document.body) return;
-    try {
-      if (localStorage.getItem(BANNER_KEY) === '1') return;
-    } catch (e) {}
+    // 주소 뒤에 ?yearend=show 를 붙여 열면 닫았던 배너가 다시 보입니다.
+    var forceShow = /[?&]yearend=show(?:&|$)/.test(window.location.search);
+    if (forceShow) {
+      try { localStorage.removeItem(BANNER_KEY); } catch (e) {}
+    } else {
+      try {
+        if (localStorage.getItem(BANNER_KEY) === '1') return;
+      } catch (e) {}
+    }
 
     var host = document.querySelector('.container');
     var banner = document.createElement('div');
