@@ -70,12 +70,12 @@
       return {
         x: Math.random() * W,
         y: initial ? Math.random() * H : -10,
-        r: gold ? rand(1.0, 2.2) : rand(1.2, 2.9),
+        r: gold ? rand(1.1, 2.4) : rand(1.4, 3.1),
         vy: gold ? rand(0.10, 0.35) : rand(0.22, 0.62),
         drift: rand(-0.22, 0.22),
         phase: Math.random() * Math.PI * 2,
         twinkle: rand(0.8, 2.2),
-        alpha: gold ? rand(0.28, 0.55) : rand(0.48, 0.82),
+        alpha: gold ? rand(0.34, 0.62) : rand(0.62, 0.9),
         gold: gold
       };
     }
@@ -124,12 +124,15 @@
         } else {
           ctx.beginPath();
           ctx.globalAlpha = a;
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = '#fffdf7';
+          ctx.shadowColor = 'rgba(214,164,74,.45)';
+          ctx.shadowBlur = 4;
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
-          ctx.globalAlpha = a * 0.55;
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = a * 0.7;
           ctx.strokeStyle = 'rgb(205,160,80)';
-          ctx.lineWidth = 0.6;
+          ctx.lineWidth = 0.8;
           ctx.stroke();
         }
       }
