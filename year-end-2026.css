@@ -1,0 +1,51 @@
+/* ============================================================
+   연말·새해 테마 (2026 연말 ~ 2027 새해) — 익주.xyz
+   - index.html / duty.html 의 "연말·새해 테마" 주석 블록에서만 불러옵니다.
+   - 새해가 지나면 각 HTML의 <link>·<script> 두 줄(주석 블록)만 지우면
+     원래 디자인 그대로 돌아갑니다.
+   ============================================================ */
+
+/* 은은한 눈송이·금빛 반짝이 캔버스 (year-end-2026.js가 생성) */
+#yearend-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9990;display:block}
+
+/* 상단 연말·새해 배너 */
+.yearend-banner{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:780px;margin:0 auto 20px;padding:11px 46px 11px 20px;
+  border-radius:999px;
+  background:linear-gradient(110deg,#8e1b2b 0%,#b02a3a 38%,#c9962f 78%,#e2b04a 100%);
+  color:#fff8e8;text-align:center;
+  font-size:14px;font-weight:700;line-height:1.5;letter-spacing:-.01em;
+  box-shadow:0 10px 26px rgba(142,27,43,.20),inset 0 1px 0 rgba(255,255,255,.28);
+  animation:yearend-banner-in .55s cubic-bezier(.2,.8,.25,1) both;
+}
+.yearend-banner-text{padding:0 2px;word-break:keep-all}
+.yearend-banner-close{
+  position:absolute;top:50%;right:12px;transform:translateY(-50%);
+  width:26px;height:26px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.18);color:#fff8e8;font-size:16px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .15s ease;
+}
+.yearend-banner-close:hover{background:rgba(255,255,255,.32)}
+.yearend-banner-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes yearend-banner-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* 페이지별 은은한 연말 포인트 (가독성·레이아웃은 그대로) */
+.yearend-theme .logo::before{content:"🎄 ";font-size:26px;vertical-align:2px}
+.yearend-theme .subtitle{color:#9a6a52}
+.yearend-theme .loginBox,.yearend-theme .publicDuty{border:1px solid #f0e2c8}
+.yearend-theme .card:hover{box-shadow:0 12px 30px rgba(176,42,58,.16);border-color:#ecd3a5}
+.yearend-theme h1::after{content:" 🎄";font-size:.72em;vertical-align:baseline}
+.yearend-theme .datebar{border-color:#efdcc0}
+.yearend-theme .back:hover{border-color:#e2b04a;color:#8e1b2b}
+
+@media(max-width:640px){
+  .yearend-banner{margin-bottom:16px;padding:10px 40px 10px 14px;border-radius:16px;font-size:13px}
+  .yearend-banner-close{right:8px;width:24px;height:24px;font-size:15px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .yearend-banner{animation:none}
+  #yearend-snow{display:none}
+}
